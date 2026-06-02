@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxeShop — Premium E-Commerce</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ─── LOADER ──────────────────────────────────────────────── -->
+  <div class="loader" id="loader">
+    <div class="loader-ring"></div>
+    <span class="loader-text">LuxeShop</span>
+  </div>
+
+  <!-- ─── CART OVERLAY ────────────────────────────────────────── -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart <span class="cart-count-badge" id="cartBadgeDrawer">0</span></h3>
+      <button class="cart-close" onclick="toggleCart()">&#10005;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2"/><path d="M20 26h24l-3 14H23L20 26z" stroke="currentColor" stroke-width="2"/><circle cx="27" cy="44" r="2" fill="currentColor"/><circle cx="37" cy="44" r="2" fill="currentColor"/><path d="M16 22h4l2 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn-checkout" onclick="checkout()">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ─── NAVBAR ──────────────────────────────────────────────── -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="logo">Luxe<span>Shop</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#deals">Deals</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn search-btn" onclick="toggleSearch()" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" onclick="toggleCart()" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- SEARCH BAR -->
+  <div class="search-bar" id="searchBar">
+    <input type="text" placeholder="Search products…" oninput="liveSearch(this.value)" />
+    <button onclick="toggleSearch()">&#10005;</button>
+  </div>
+
+  <!-- ─── HERO ─────────────────────────────────────────────────── -->
+  <section class="hero" id="home">
+    <div class="particles" id="particles"></div>
+    <div class="hero-content">
+      <span class="hero-badge reveal">New Season 2026</span>
+      <h1 class="hero-title reveal">
+        Discover <span class="gradient-text">Premium</span><br />Products
+      </h1>
+      <p class="hero-sub reveal">Curated collections, exclusive deals, and unmatched quality — all in one place.</p>
+      <div class="hero-actions reveal">
+        <a href="#products" class="btn-primary">Shop Now <span class="arrow">→</span></a>
+        <a href="#categories" class="btn-outline">Browse Categories</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat"><span class="stat-num" data-target="50000">0</span>K+ <small>Products</small></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="120">0</span>K+ <small>Happy Customers</small></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="98">0</span>% <small>Satisfaction</small></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card float">
+        <div class="hero-card-img">
+          <div class="placeholder-img gradient-1"></div>
+        </div>
+        <div class="hero-card-badge">🔥 Best Seller</div>
+      </div>
+      <div class="hero-card-secondary float-slow">
+        <div class="placeholder-img gradient-2"></div>
+        <div class="hero-card-secondary-badge">⚡ Flash Sale 40% OFF</div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ─── TICKER ───────────────────────────────────────────────── -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>Free Shipping on Orders Over $50</span>
+      <span>⭐</span>
+      <span>New Arrivals Every Week</span>
+      <span>⭐</span>
+      <span>30-Day Easy Returns</span>
+      <span>⭐</span>
+      <span>Secure Payments</span>
+      <span>⭐</span>
+      <span>Exclusive Member Discounts</span>
+      <span>⭐</span>
+      <span>Free Shipping on Orders Over $50</span>
+      <span>⭐</span>
+      <span>New Arrivals Every Week</span>
+      <span>⭐</span>
+      <span>30-Day Easy Returns</span>
+      <span>⭐</span>
+    </div>
+  </div>
+
+  <!-- ─── FEATURES ─────────────────────────────────────────────── -->
+  <section class="features">
+    <div class="feature-card reveal-up">
+      <div class="feature-icon">🚚</div>
+      <h4>Free Delivery</h4>
+      <p>On all orders above $50</p>
+    </div>
+    <div class="feature-card reveal-up" style="--delay:.1s">
+      <div class="feature-icon">🔒</div>
+      <h4>Secure Payment</h4>
+      <p>100% protected transactions</p>
+    </div>
+    <div class="feature-card reveal-up" style="--delay:.2s">
+      <div class="feature-icon">↩️</div>
+      <h4>Easy Returns</h4>
+      <p>30-day hassle-free returns</p>
+    </div>
+    <div class="feature-card reveal-up" style="--delay:.3s">
+      <div class="feature-icon">🎧</div>
+      <h4>24/7 Support</h4>
+      <p>Always here to help you</p>
+    </div>
+  </section>
+
+  <!-- ─── CATEGORIES ────────────────────────────────────────────── -->
+  <section class="section" id="categories">
+    <div class="section-header reveal-up">
+      <span class="section-tag">Explore</span>
+      <h2>Shop by Category</h2>
+      <p>Find exactly what you're looking for</p>
+    </div>
+    <div class="categories-grid">
+      <div class="cat-card reveal-up" style="--delay:0s" onclick="filterProducts('electronics')">
+        <div class="cat-bg cat-electronics"></div>
+        <div class="cat-icon">💻</div>
+        <h3>Electronics</h3>
+        <span>120+ Products</span>
+      </div>
+      <div class="cat-card reveal-up" style="--delay:.1s" onclick="filterProducts('fashion')">
+        <div class="cat-bg cat-fashion"></div>
+        <div class="cat-icon">👗</div>
+        <h3>Fashion</h3>
+        <span>340+ Products</span>
+      </div>
+      <div class="cat-card reveal-up" style="--delay:.2s" onclick="filterProducts('home')">
+        <div class="cat-bg cat-home"></div>
+        <div class="cat-icon">🏠</div>
+        <h3>Home & Living</h3>
+        <span>210+ Products</span>
+      </div>
+      <div class="cat-card reveal-up" style="--delay:.3s" onclick="filterProducts('beauty')">
+        <div class="cat-bg cat-beauty"></div>
+        <div class="cat-icon">💄</div>
+        <h3>Beauty</h3>
+        <span>180+ Products</span>
+      </div>
+      <div class="cat-card reveal-up" style="--delay:.4s" onclick="filterProducts('sports')">
+        <div class="cat-bg cat-sports"></div>
+        <div class="cat-icon">⚽</div>
+        <h3>Sports</h3>
+        <span>95+ Products</span>
+      </div>
+      <div class="cat-card reveal-up" style="--delay:.5s" onclick="filterProducts('books')">
+        <div class="cat-bg cat-books"></div>
+        <div class="cat-icon">📚</div>
+        <h3>Books</h3>
+        <span>500+ Products</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PRODUCTS ─────────────────────────────────────────────── -->
+  <section class="section" id="products">
+    <div class="section-header reveal-up">
+      <span class="section-tag">Featured</span>
+      <h2>Popular Products</h2>
+      <p>Handpicked just for you</p>
+    </div>
+    <div class="filter-bar reveal-up">
+      <button class="filter-btn active" data-cat="all" onclick="filterProducts('all', this)">All</button>
+      <button class="filter-btn" data-cat="electronics" onclick="filterProducts('electronics', this)">Electronics</button>
+      <button class="filter-btn" data-cat="fashion" onclick="filterProducts('fashion', this)">Fashion</button>
+      <button class="filter-btn" data-cat="home" onclick="filterProducts('home', this)">Home</button>
+      <button class="filter-btn" data-cat="beauty" onclick="filterProducts('beauty', this)">Beauty</button>
+      <button class="filter-btn" data-cat="sports" onclick="filterProducts('sports', this)">Sports</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+    <div class="load-more reveal-up">
+      <button class="btn-outline" onclick="loadMore()">Load More Products</button>
+    </div>
+  </section>
+
+  <!-- ─── FLASH SALE BANNER ─────────────────────────────────────── -->
+  <section class="flash-banner" id="deals">
+    <div class="flash-bg"></div>
+    <div class="flash-content reveal-up">
+      <span class="flash-tag">Limited Time</span>
+      <h2>Flash Sale — Up to <span>60% OFF</span></h2>
+      <p>Don't miss our biggest sale of the year. Ends in:</p>
+      <div class="countdown" id="countdown">
+        <div class="count-box"><span id="days">00</span><small>Days</small></div>
+        <div class="count-sep">:</div>
+        <div class="count-box"><span id="hours">00</span><small>Hours</small></div>
+        <div class="count-sep">:</div>
+        <div class="count-box"><span id="mins">00</span><small>Mins</small></div>
+        <div class="count-sep">:</div>
+        <div class="count-box"><span id="secs">00</span><small>Secs</small></div>
+      </div>
+      <a href="#products" class="btn-primary">Shop the Sale</a>
+    </div>
+    <div class="flash-visual reveal-up">
+      <div class="floating-product fp1"></div>
+      <div class="floating-product fp2"></div>
+      <div class="floating-product fp3"></div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ─────────────────────────────────────────── -->
+  <section class="section testimonials-section">
+    <div class="section-header reveal-up">
+      <span class="section-tag">Reviews</span>
+      <h2>What Our Customers Say</h2>
+    </div>
+    <div class="testimonials-track" id="testimonialsTrack">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Absolutely love the quality! Fast shipping and great packaging. Will definitely order again."</p>
+        <div class="reviewer"><div class="reviewer-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">S</div><div><strong>Sarah M.</strong><small>Verified Buyer</small></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Best online shopping experience I've had. The product exceeded my expectations!"</p>
+        <div class="reviewer"><div class="reviewer-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)">J</div><div><strong>James K.</strong><small>Verified Buyer</small></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★☆</div>
+        <p>"Great selection and competitive prices. Customer support was super responsive."</p>
+        <div class="reviewer"><div class="reviewer-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">A</div><div><strong>Aisha R.</strong><small>Verified Buyer</small></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Incredible deals and lightning-fast delivery. My go-to store for everything!"</p>
+        <div class="reviewer"><div class="reviewer-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">M</div><div><strong>Marco T.</strong><small>Verified Buyer</small></div></div>
+      </div>
+    </div>
+    <div class="testimonial-nav reveal-up">
+      <button onclick="scrollTestimonials(-1)">&#8592;</button>
+      <button onclick="scrollTestimonials(1)">&#8594;</button>
+    </div>
+  </section>
+
+  <!-- ─── NEWSLETTER ────────────────────────────────────────────── -->
+  <section class="newsletter reveal-up">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2>Get Exclusive Deals</h2>
+        <p>Subscribe for member-only offers, early access, and new arrivals.</p>
+      </div>
+      <form class="newsletter-form" onsubmit="subscribe(event)">
+        <input type="email" placeholder="Enter your email address" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ───────────────────────────────────────────────── -->
+  <footer class="footer" id="contact">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">Luxe<span>Shop</span></a>
+        <p>Your premier destination for quality products at unbeatable prices.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.97C18.88 4 12 4 12 4s-6.88 0-8.59.45a2.78 2.78 0 0 0-1.95 1.97A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.45a2.78 2.78 0 0 0 1.95-1.97A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#deals">Deals</a></li>
+          <li><a href="#categories">Categories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns & Refunds</a></li>
+          <li><a href="#">Shipping Info</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>📧 hello@luxeshop.com</li>
+          <li>📞 +1 (555) 000-0000</li>
+          <li>📍 123 Commerce St, NY</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 LuxeShop. All rights reserved.</p>
+      <div class="payment-icons">
+        <span>💳</span><span>🅿️</span><span>🔷</span><span>🅰️</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── TOAST ─────────────────────────────────────────────────── -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ─── BACK TO TOP ───────────────────────────────────────────── -->
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
